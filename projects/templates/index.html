@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Manager</title>
+</head>
+<body>
+    <h1>👥 User Manager</h1>
+    <a href="{{ url_for('add_user') }}">Add New User</a>
+    <br><br>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, msg in messages %}
+        <p style="background-color: {% if category == 'success' %}#d4edda{% elif category == 'danger' %}#f8d7da{% else %}#cce5ff{% endif %};
+                  padding: 10px;">{{ msg }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Actions</th>
+        </tr>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>
+                <a href="{{ url_for('update_user', id=user.id) }}">Edit</a> |
+                <a href="{{ url_for('delete_user', id=user.id) }}" onclick="return confirm('Delete this user?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

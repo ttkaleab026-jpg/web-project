@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+        <style>
+        table { width: 50%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+     {% if messages %}
+         {% for category,msg in messages %}
+              <p style="{% if category=='success' %}background:#d4edda {% endif %}">{{msg}}</p>
+         {% endfor %}
+     {% endif %}
+{% endwith %}
+
+<table style="border=2px solid #dddddd;">
+    <tr>
+        <td>Id</td>
+        <td>Username</td>
+        <td>Email</td>
+        <td>Password</td>
+    </tr>
+    {% for use in user %}
+    <tr>
+        <td>{{use.id}}</td>
+        <td>{{use.username}}</td>
+        <td>{{use.email}}</td>
+        <td>{{use.password}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+
+

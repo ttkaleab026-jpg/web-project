@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category,msg in messages %}
+           <p style="{% if category=='success' %}background:#d4edda {% endif %}" >{{msg}}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<form action="#" method="post">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="text" name="email" placeholder="Email" required>
+    <input type="text" name="password" placeholder="Password" required>
+    <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>

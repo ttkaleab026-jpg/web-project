@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User</title>
+</head>
+<body>
+<center>
+    <h2>✏️ Edit User Info</h2>
+
+    <form action="{{ url_for('edit_user', id=user.id) }}" method="POST">
+        <label>Username:</label><br>
+        <input type="text" name="username" value="{{ user.username }}" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" value="{{ user.email }}" required><br><br>
+
+        <button type="submit">Save Changes</button>
+        <button type="button" onclick="window.location.href='{{ url_for('home') }}'">Cancel</button>
+    </form>
+</center>
+</body>
+</html>

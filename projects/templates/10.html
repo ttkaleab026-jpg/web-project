@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .success{
+            background: #d4edda;
+        }
+        .error,.danger{
+            background: #f8d7da
+        }
+        table { width: 50%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <center><h1>🏤CONTACT MANAGER</h1></center>
+    <br>
+    {% with message = get_flashed_messages(with_categories=True)%}
+        {% if message %}
+            {% for category, msg in message%}
+                 <p class="{{ category }}">{{msg}}</p>
+            {% endfor %}
+        {% endif %}
+
+
+
+   
+    {% endwith %}
+    <center>
+    <form action="{{url_for('home')}}" method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Submit</button>
+    </form>
+    </center>
+    <center>
+<br>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>EMAIL</th>
+        <th>ACTION</th>
+    
+    </tr>
+    {% for user in users %}
+        
+    
+    <tr>
+        <td>{{user.id}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td>
+        <td>
+            <button>Update</button>
+            <form action="{{url_for('delete',id=user.id)}}" method="post">
+                <button onclick="return confirm('delete user?');">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</center>
+</body>
+</html>

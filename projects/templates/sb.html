@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+            <style>
+        table { width: 50%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+<center><h1>📖CONTACT MANAGER</h1></center>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+       {% for category,msg in messages %}
+            <p style="{% if category=='error' or category=='danger' %}background:#f8d7da {% elif  category=='success'%}background:#d4edda {% endif %}" >{{msg}}</p>
+       {% endfor %}
+
+
+    {% endif %}
+{% endwith %}
+<br>
+<center>
+<form action="/" method="post">
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="text" name="email" placeholder="Email" required>
+    <button type="submit">submit</button>
+
+</form>
+</center>
+<br>
+<center>
+<table>
+    <tr>
+        <td>ID</td>
+        <td>NAME</td>
+        <td>EMAIL</td>
+        <td>ACTION</td>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{user.id}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td>
+
+    </tr>
+    {% endfor %}
+</table>
+</center>
+
+</body>
+</html>

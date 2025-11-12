@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=True) %}
+     {% if messages %}
+         {%for category, msg in messages %}
+              <p style="{% if category =='success'%}background:#d4edda {%endif%}">{{msg}}</p>
+         {% endfor %}
+
+     {% endif %}
+
+{% endwith %}
+<center><h1>  WELCOME TO REGISTRATION SYSTEM</h1></center>
+<form action="#" method="post">
+  <input type="text" name="username" placeholder="username">
+  <input type="password" name="password" placeholder="password">
+  <input type="text" name="email" placeholder="email">
+  <input type="submit" value="submit">
+</form>
+
+</body>
+</html>

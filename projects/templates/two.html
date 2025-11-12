@@ -1,0 +1,19 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document</title>
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+       {% for msg in messages %}%}
+            <p>{{msg}}</p>
+       {% endfor %}
+
+<button onclick="window.location.href='{{ url_for('home') }}'">Back</button>
+    {% endif %}
+{% endwith %}
+
+</body>
+</html>
